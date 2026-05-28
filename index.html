@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VII-I CLASS | Website Resmi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+transition: all 0.3s ease;
+}
+
+body{
+background: linear-gradient(180deg, #021526 0%, #03346E 50%, #021526 100%);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+position: relative;
+}
+
+/* Efek bintang latar */
+body::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 60px 70px, #ffffff, transparent),
+    radial-gradient(1px 1px at 50px 50px, #ffffff, transparent),
+    radial-gradient(1px 1px at 130px 80px, #ffffff, transparent);
+background-size: 200px 200px;
+z-index: -1;
+opacity: 0.3;
+animation: bergerak 20s linear infinite;
+}
+
+@keyframes bergerak {
+0% {transform: translateY(0);}
+100% {transform: translateY(-100px);}
+}
+
+.navbar{
+width:92%;
+margin:20px auto;
+padding:18px 25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+display:flex;
+align-items:center;
+gap:15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 0 15px rgba(125, 211, 252, 0.15);
+border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.logo{
+width:65px;
+height:65px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+background: linear-gradient(135deg, #38bdf8, #2563eb);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+box-shadow: 0 0 15px #38bdf880;
+}
+
+.navbar h2{
+font-size:24px;
+background: linear-gradient(90deg, #7dd3fc, #bae6fd);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight:700;
+}
+
+.navbar p{
+opacity:0.8;
+font-size:13px;
+color:#bae6fd;
+}
+
+.container{
+width:92%;
+max-width:750px;
+margin:auto;
+padding-bottom:50px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:28px;
+margin-bottom:22px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.25), inset 0 0 10px rgba(125, 211, 252, 0.1);
+border: 1px solid rgba(125, 211, 252, 0.15);
+}
+
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 15px rgba(125, 211, 252, 0.2);
+}
+
+.card h2{
+margin-bottom:18px;
+color:#7dd3fc;
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.box{
+background:#0f172a;
+padding:22px 15px;
+border-radius:20px;
+text-align:center;
+border:1px solid rgba(56, 189, 248, 0.2);
+position:relative;
+overflow:hidden;
+}
+
+.box::before {
+content: '';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background: linear-gradient(90deg, #38bdf8, #2563eb);
+border-radius: 4px 4px 0 0;
+}
+
+.box:hover {
+transform: scale(1.05);
+border-color: #38bdf8;
+box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.box h3{
+font-size:32px;
+color:#38bdf8;
+font-weight:700;
+}
+
+.box p{
+font-size:14px;
+opacity:0.8;
+margin-top:5px;
+}
+
+.student{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+background:#0f172a;
+padding:18px;
+border-radius:20px;
+margin-top:15px;
+border:1px solid rgba(125, 211, 252, 0.1);
+}
+
+.student:hover {
+border-color: #38bdf850;
+}
+
+.student-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.student-img{
+width:60px;
+height:60px;
+border-radius:18px;
+background: linear-gradient(135deg, #38bdf8, #2563eb);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+color:white;
+}
+
+.student-info h3{
+font-size:16px;
+color:#7dd3fc;
+}
+
+.student-info p{
+font-size:13px;
+opacity:0.7;
+margin-top:2px;
+}
+
+/* ✅ STYLE BARU UNTUK DAFTAR MURID ✅ */
+.murid-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 12px;
+margin-top: 15px;
+}
+
+.murid-item {
+background: #0f172a;
+padding: 12px 15px;
+border-radius: 12px;
+border: 1px solid rgba(125, 211, 252, 0.15);
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 14px;
+}
+
+.murid-item:hover {
+border-color: #38bdf8;
+transform: scale(1.02);
+}
+
+.murid-nomor {
+background: linear-gradient(135deg, #38bdf8, #2563eb);
+width: 25px;
+height: 25px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 12px;
+flex-shrink: 0;
+}
+
+.abu-judul {
+color: #bae6fd;
+font-size: 16px;
+margin: 20px 0 10px 0;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.status{
+font-size:13px;
+padding:8px 14px;
+border-radius:12px;
+background: linear-gradient(135deg, #1e293b, #334155);
+border:1px solid #475569;
+font-weight:600;
+}
+
+select,
+textarea{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:15px;
+background:#0f172a;
+color:white;
+border:1px solid rgba(125, 211, 252, 0.2);
+outline:none;
+font-size:15px;
+}
+
+select:focus, textarea:focus {
+border-color: #38bdf8;
+box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.1);
+}
+
+textarea{
+resize: none;
+min-height:90px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:12px;
+border:none;
+border-radius:16px;
+background:linear-gradient((135deg, #38bdf8, #2563eb));
+color:white;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+button:hover{
+transform:scale(1.02);
+box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+letter-spacing:0.3px;
+}
+
+.btn-reset {
+background:linear-gradient(135deg, #ef4444, #dc2626);
+box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+margin-top:8px;
+}
+
+.btn-reset:hover {
+box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+}
+
+.absen-card{
+background:#0f172a;
+padding:18px;
+border-radius:18px;
+margin-top:15px;
+border-left:4px solid #38bdf8;
+box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.absen-card h3{
+color:#7dd3fc;
+margin-bottom:5px;
+font-size:16px;
+}
+
+.absen-card p{
+font-size:14px;
+opacity:0.85;
+margin:3px 0;
+}
+
+.gallery-grid {
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+gap:12px;
+margin-top:15px;
+}
+
+.gallery-img {
+width:100%;
+aspect-ratio: 3/4;
+border-radius:15px;
+background: linear-gradient(135deg, #38bdf840, #2563eb40);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+color:#7dd3fc;
+border:1px solid #38bdf830;
+overflow:hidden;
+}
+
+.gallery-img img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+#jam {
+font-size:40px !important;
+font-weight:700;
+text-shadow: 0 0 15px #38bdf880;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+opacity:0.7;
+font-size:14px;
+margin-top:10px;
+color:#bae6fd;
+}
+
+@media(max-width:600px){
+.stats{
+grid-template-columns:1fr 1fr;
+}
+.gallery-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<div class="logo">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<div>
+<h2>VII-I CLASS</h2>
+<p>Official Classroom Website | Elvina Faqi S.Pd</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2><i class="fa-solid fa-school"></i> Informasi Kelas</h2>
+<p>Selamat datang di website resmi kelas <strong>VII-I RPL A</strong>. Tempat informasi, absensi, dan kegiatan kelas kita.</p>
+<br>
+<p style="font-size:15px;"><i class="fa-solid fa-users mr-2"></i> Jumlah siswa: <strong>38 Orang</strong></p>
+<p style="font-size:15px;"><i class="fa-solid fa-user-tie mr-2"></i> Wali kelas: <strong>Elvina Faqi S.Pd</strong></p>
+<p style="font-size:15px; margin-top:5px;"><i class="fa-solid fa-location-dot mr-2"></i> Lokasi: SMK Negeri 1 Kisaran</p>
+</div>
+
+<!-- ✅ BAGIAN DAFTAR NAMA MURID SUDAH DITAMBAHKAN ✅ -->
+<div class="card">
+<h2><i class="fa-solid fa-list-ol"></i> Daftar Nama Murid</h2>
+<p style="font-size:14px; opacity:0.8; margin-bottom:10px;">Berikut adalah daftar lengkap siswa kelas VII-I RPL A:</p>
+
+<h3 class="abu-judul"><i class="fa-solid fa-a"></i> - <i class="fa-solid fa-c"></i></h3>
+<div class="murid-list">
+<div class="murid-item"><span class="murid-nomor">1</span> Aga Al Faarouq</div>
+<div class="murid-item"><span class="murid-nomor">2</span> Aga Rafansyah Manulang</div>
+<div class="murid-item"><span class="murid-nomor">3</span> Ahmad Sulthanil Affan Dalimunte</div>
+<div class="murid-item"><span class="murid-nomor">4</span> Aira Damayanti</div>
+<div class="murid-item"><span class="murid-nomor">5</span> Alby Pradinata</div>
+<div class="murid-item"><span class="murid-nomor">6</span> Anggun Silfa Adila</div>
+<div class="murid-item"><span class="murid-nomor">7</span> Aqila Febyaldeti Tanjung</div>
+<div class="murid-item"><span class="murid-nomor">8</span> Aqmal Hafids Risqullah</div>
+<div class="murid-item"><span class="murid-nomor">9</span> Auwen Raja Siagian</div>
+<div class="murid-item"><span class="murid-nomor">10</span> Cahaya Avisyah Rafii</div>
+<div class="murid-item"><span class="murid-nomor">11</span> Callysta Yara Ibrahim</div>
+<div class="murid-item"><span class="murid-nomor">12</span> Cello Septian Simanjuntak</div>
+</div>
+
+<h3 class="abu-judul"><i class="fa-solid fa-d"></i> - <i class="fa-solid fa-i"></i></h3>
+<div class="murid-list">
+<div class="murid-item"><span class="murid-nomor">13</span> Dara Kalila Indri Br Siregar</div>
+<div class="murid-item"><span class="murid-nomor">14</span> Dendi Prayoga</div>
+<div class="murid-item"><span class="murid-nomor">15</span> Fauzra Kasyful Baqi</div>
+<div class="murid-item"><span class="murid-nomor">16</span> Felicia Hasiholan Anwar Napitupulu</div>
+<div class="murid-item"><span class="murid-nomor">17</span> Ibni Risqulla</div>
+</div>
+
+<h3 class="abu-judul"><i class="fa-solid fa-j"></i> - <i class="fa-solid fa-m"></i></h3>
+<div class="murid-list">
+<div class="murid-item"><span class="murid-nomor">18</span> Jaris Risqilla</div>
+<div class="murid-item"><span class="murid-nomor">19</span> Khoirun Riski Siregar</div>
+<div class="murid-item"><span class="murid-nomor">20</span> Kinanti Anggita Mutiara Siagian</div>
+<div class="murid-item"><span class="murid-nomor">21</span> M. Rifky Aprilian</div>
+</div>
+
+<h3 class="abu-judul"><i class="fa-solid fa-n"></i> - <i class="fa-solid fa-r"></i></h3>
+<div class="murid-list">
+<div class="murid-item"><span class="murid-nomor">22</span> Nadin Auliani</div>
+<div class="murid-item"><span class="murid-nomor">23</span> Pajar Pratama</div>
+<div class="murid-item"><span class="murid-nomor">24</span> Prayoga</div>
+<div class="murid-item"><span class="murid-nomor">25</span> Rafi Ardhi Syareza</div>
+<div class="murid-item"><span class="murid-nomor">26</span> Rangga Erina Putra Nasution</div>
+<div class="murid-item"><span class="murid-nomor">27</span> Reyfan Kurniawan</div>
+<div class="murid-item"><span class="murid-nomor">28</span> Riani Gita Suci</div>
+<div class="murid-item"><span class="murid-nomor">29</span> Rizka Alfania</div>
+<div class="murid-item"><span class="murid-nomor">30</span> Riski Alfandi</div>
+<div class="murid-item"><span class="murid-nomor">31</span> Riana Dhea Syafitri</div>
+</div>
+
+<h3 class="abu-judul"><i class="fa-solid fa-s"></i> - <i class="fa-solid fa-w"></i></h3>
+<div class="murid-list">
+<div class="murid-item"><span class="murid-nomor">32</span> Sativa Nuha Alfasah</div>
+<div class="murid-item"><span class="murid-nomor">33</span> Shenna Septia Juher</div>
+<div class="murid-item"><span class="murid-nomor">34</span> Shenny Septia Juher</div>
+<div class="murid-item"><span class="murid-nomor">35</span> Silvi Anggraini</div>
+<div class="murid-item"><span class="murid-nomor">36</span> Silvi Zulaikha</div>
+<div class="murid-item"><span class="murid-nomor">37</span> Taufik Ramadhany</div>
+<div class="murid-item"><span class="murid-nomor">38</span> Welly Syafira</div>
+</div>
+</div>
+<!-- AKHIR BAGIAN DAFTAR MURID -->
+
+<div class="card">
+<h2><i class="fa-solid fa-chart-pie"></i> Statistik Absensi</h2>
+<div class="stats">
+<div class="box">
+<h3 id="hadir">0</h3>
+<p>✅ Hadir</p>
+</div>
+<div class="box">
+<h3 id="izin">0</h3>
+<p>📝 Izin</p>
+</div>
+<div class="box">
+<h3 id="sakit">0</h3>
+<p>🤒 Sakit</p>
+</div>
+<div class="box">
+<h3 id="alpha">0</h3>
+<p>❌ Alpha</p>
+</div>
+</div>
+<button class="btn-reset" onclick="resetData()">
+<i class="fa-solid fa-arrows-rotate"></i> Reset Data
+</button>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-check-to-slot"></i> Absensi Online</h2>
+
+<select id="nama">
+<option value="">-- Pilih Nama Lengkap --</option>
+<option>Aga Al Faarouq</option>
+<option>Aga Rafansyah Manulang</option>
+<option>Ahmad Sulthanil Affan Dalimunte</option>
+<option>Aira Damayanti</option>
+<option>Alby Pradinata</option>
+<option>Anggun Silfa Adila</option>
+<option>Aqila Febyaldeti Tanjung</option>
+<option>Aqmal Hafids Risqullah</option>
+<option>Auwen Raja Siagian</option>
+<option>Cahaya Avisyah Rafii</option>
+<option>Callysta Yara Ibrahim</option>
+<option>Cello Septian Simanjuntak</option>
+<option>Dara Kalila Indri Br Siregar</option>
+<option>Dendi Prayoga</option>
+<option>Fauzra Kasyful Baqi</option>
+<option>Felicia Hasiholan Anwar Napitupulu</option>
+<option>Ibni Risqulla</option>
+<option>Jaris Risqilla</option>
+<option>Khoirun Riski Siregar</option>
+<option>Kinanti Anggita Mutiara Siagian</option>
+<option>M. Rifky Aprilian</option>
+<option>Nadin Auliani</option>
+<option>Pajar Pratama</option>
+<option>Prayoga</option>
+<option>Rafi Ardhi Syareza</option>
+<option>Rangga Erina Putra Nasution</option>
+<option>Reyfan Kurniawan</option>
+<option>Riani Gita Suci</option>
+<option>Rizka Alfania</option>
+<option>Riski Alfandi</option>
+<option>Sativa Nuha Alfasah</option>
+<option>Shenna Septia Juher</option>
+<option>Shenny Septia Juher</option>
+<option>Silvi Anggraini</option>
+<option>Silvi Zulaikha</option>
+<option>Taufik Ramadhany</option>
+<option>Welly Syafira</option>
+<option>Riana Dhea Syafitri</option>
+</select>
+
+<select id="status">
+<option value="">-- Pilih Kehadiran --</option>
+<option>Hadir</option>
+<option>Izin</option>
+<option>Sakit</option>
+<option>Alpha</option>
+</select>
+
+<textarea id="keterangan" placeholder="📝 Tulis alasan jika Izin/Sakit..."></textarea>
+
+<button onclick="kirimAbsensi()">
+<i class="fa-solid fa-paper-plane"></i> Kirim Absensi
+</button>
+
+<div id="hasil"></div>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-sitemap"></i> Struktur Organisasi Kelas</h2>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-crown"></i>
+</div>
+<div class="student-info">
+<h3>Ketua Kelas</h3>
+<p>Aga Al Faarouq</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-user-check"></i>
+</div>
+<div class="student-info">
+<h3>Wakil Ketua</h3>
+<p>Aira Damayanti</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-pen-to-square"></i>
+</div>
+<div class="student-info">
+<h3>Sekretaris I</h3>
+<p>Ahmad Sulthanil Affan Dalimunte</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-pen"></i>
+</div>
+<div class="student-info">
+<h3>Sekretaris II</h3>
+<p>Riani Gita Suci</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-sack-dollar"></i>
+</div>
+<div class="student-info">
+<h3>Bendahara I</h3>
+<p>Anggun Silfa Adila</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-coins"></i>
+</div>
+<div class="student-info">
+<h3>Bendahara II</h3>
+<p>Nadin Auliani</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<br>
+<h3 style="color:#bae6fd; font-size:16px; margin-bottom:10px; padding-left:5px;">📌 Seksi-Seksi</h3>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-broom"></i>
+</div>
+<div class="student-info">
+<h3>Seksi Kebersihan</h3>
+<p>Silvi Anggraini • Callysta Yara • Dendi Prayoga</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<div class="student-info">
+<h3>Seksi Keamanan</h3>
+<p>Rafi Ardhi • Reyfan Kurniawan • Auwen Raja</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-palette"></i>
+</div>
+<div class="student-info">
+<h3>Seksi Kesenian</h3>
+<p>Shenna Septia • Felicia Hasiholan • Sativa Nuha</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-futbol"></i>
+</div>
+<div class="student-info">
+<h3>Seksi Olahraga</h3>
+<p>Taufik Ramadhany • Khoirun Riski • Pajar Pratama</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+<div class="student">
+<div class="student-left">
+<div class="student-img">
+<i class="fa-solid fa-book-open-reader"></i>
+</div>
+<div class="student-info">
+<h3>Seksi Keagamaan</h3>
+<p>Alby Pradinata • Aqila Febyaldeti • Welly Syafira</p>
+</div>
+</div>
+<span class="status">Aktif</span>
+</div>
+
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-comments"></i> Hubungi Wali Kelas</h2>
+<p style="font-size:14px; opacity:0.8; margin-bottom:15px;">Klik tombol di bawah untuk menghubungi Bu Elvina melalui WhatsApp.</p>
+<button onclick="hubungiGuru()">
+<i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+</button>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-calendar-days"></i> Jadwal Pelajaran</h2>
+
+<div class="student">
+<div>
+<h3>Senin</h3>
+<p>Matematika • Bahasa Indonesia • IPA • Informatika</p>
+</div>
+</div>
+
+<div class="student">
+<div>
+<h3>Selasa</h3>
+<p>IPS • Bahasa Inggris • PJOK • Seni Budaya</p>
+</div>
+</div>
+
+<div class="student">
+<div>
+<h3>Rabu</h3>
+<p>PPKN • Sejarah • PAI • B. Arab</p>
+</div>
+</div>
+
+<div class="student">
+<div>
+<h3>Kamis</h3>
+<p>Produktif • Dasar Program • Pemrograman Dasar</p>
+</div>
+</div>
+
+<div class="student">
+<div>
+<h3>Jumat</h3>
+<p>B. Indonesia • BK • Gotong Royong • Kegiatan Kelas</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-bullhorn"></i> Pengumuman Kelas</h2>
+
+<div class="absen-card">
+<h3>📢 Gotong Royong Kelas</h3>
+<p>Seluruh siswa VII-I diminta hadir hari Jumat pukul 07.00 WIB. Membawa alat kebersihan masing-masing.</p>
+</div>
+
+<div class="absen-card">
+<h3>📝 Tugas Informatika</h3>
+<p>Kumpulkan tugas pembuatan website kelas paling lambat hari Senin, jam 12.00 WIB.</p>
+</div>
+
+<div class="absen-card">
+<h3>📚 Ujian Tengah Semester</h3>
+<p>Akan dilaksanakan minggu depan, mohon semua siswa belajar dengan giat.</p>
+</div>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-images"></i> Gallery Kelas</h2>
+<div class="gallery-grid">
+<div class="gallery-img"><i class="fa-solid fa-camera-retro"></i></div>
+<div class="gallery-img"><i class="fa-solid fa-user-group"></i></div>
+<div class="gallery-img"><i class="fa-solid fa-school"></i></div>
+<div class="gallery-img"><i class="fa-solid fa-palette"></i></div>
+</div>
+</div>
+
+<div class="card">
+<h2><i class="fa-solid fa-clock"></i> Jam Realtime</h2>
+<h1 id="jam" style="text-align:center; color:#7dd3fc; margin-top:10px;">
+00:00:00
+</h1>
+<p style="text-align:center; font-size:14px; opacity:0.7; margin-top:5px;">Waktu Indonesia Barat</p>
+</div>
+
+</div>
+
+<div class="footer">
+Made With 💙 By VII-I RPL A • SMK Negeri 1 Kisaran
+</div>
+
+<script>
+
+let hadir = 0;
+let izin = 0;
+let sakit = 0;
+let alpha = 0;
+
+function kirimAbsensi(){
+
+const nama = document.getElementById('nama').value;
+const status = document.getElementById('status').value;
+const keterangan = document.getElementById('keterangan').value;
+
+if(nama === ''){
+alert('⚠️ Pilih nama terlebih dahulu!');
+return;
+}
+
+if(status === ''){
+alert('⚠️ Pilih status kehadir
